@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>个人展示 | [你的名字]</title>
+  <meta name="description" content="简约浅色风格的个人展示网站">
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --maxw: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+      z-index: 0;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-2); }
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color .2s ease, background .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--text);
+      background: #f1f5f9;
+      outline: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: transform .2s ease, box-shadow .25s ease, border-color .25s ease, color .2s ease, background .2s ease;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+    }
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 14px rgba(17, 24, 39, 0.08);
+      outline: none;
+      background: #f8fafc;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: var(--primary-2);
+      border-color: var(--primary-2);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: #d1d5db;
+      color: var(--text);
+    }
+    .section {
+      padding: 70px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+    }
+    .hero {
+      padding: 90px 0 60px;
+      text-align: center;
+    }
+    main, header, footer { position: relative; z-index: 1; }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 6vw, 54px);
+      line-height: 1.1;
+      letter-spacing: 0.6px;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 0 auto 26px;
+      max-width: 800px;
+      font-size: clamp(16px, 2.4vw, 18px);
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .about .content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 24px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: 0.4px;
+    }
+    .section-title .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .text {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 24px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      transition: transform .15s ease, box-shadow .25s ease, border-color .25s ease, background .2s ease;
+    }
+    .tag:hover, .tag:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(17, 24, 39, 0.08);
+      background: #fff;
+      outline: none;
+    }
+    .timeline {
+      position: relative;
+      padding: 28px 0 8px;
+      margin: 0 8px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 64px;
+      margin-bottom: 24px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item .bullet {
+      position: absolute;
+      left: 16px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .timeline-item .time {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .timeline-item .title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .timeline-item .desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    footer {
+      padding: 34px 0 60px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      transition: transform .15s ease, box-shadow .25s ease, border-color .25s ease, color .15s ease, background .2s ease;
+      background: var(--surface);
+    }
+    .socials a:hover, .socials a:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 6px 14px rgba(17, 24, 39, 0.08);
+      background: #f8fafc;
+      outline: none;
+    }
+    .kbd {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .section .card { padding: 22px; }
+    .section .card + .card { margin-top: 18px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .timeline::before { left: 18px; }
+      .timeline-item { padding-left: 54px; }
+      .timeline-item .bullet { left: 10px; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 70px 0 40px; }
+      .nav { height: 58px; }
+      .nav-links { display: none; }
+    }
+    :focus-visible {
+      outline: 2px solid rgba(37, 99, 235, 0.6);
+      outline-offset: 2px;
+      border-radius: 10px;
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">[你的名字]</div>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#hero">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#skills">核心技能</a>
+        <a href="#projects">项目经历</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container">
+        <h1>你好，我是 [你的名字]</h1>
+        <p>热爱科技与创造，用数据与想象力驱动增长与价值。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">查看我的项目</a>
+          <a class="btn btn-outline" href="#contact">联系我</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-title"><span class="dot"></span>关于我</div>
+        <div class="card about">
+          <div class="content">
+            <p class="text">
+              我是一名专注于运营、写作与 AI 结合的创作者，擅长从零到一构建内容与产品增长体系。
+              我相信技术与叙事的融合能让复杂的问题被清晰表达，让价值被更快传递。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-title"><span class="dot"></span>核心技能</div>
+        <div class="card">
+          <div class="skills-grid" role="list">
+            <span class="tag" role="listitem">运营</span>
+            <span class="tag" role="listitem">写作</span>
+            <span class="tag" role="listitem">AI</span>
+            <span class="tag" role="listitem">数据分析</span>
+            <span class="tag" role="listitem">内容策略</span>
+            <span class="tag" role="listitem">产品思维</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-title"><span class="dot"></span>项目经历</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="bullet" aria-hidden="true"></div>
+                <div class="time">2024 · 个人项目</div>
+                <div class="title">AI 内容助手</div>
+                <div class="desc">构建一套智能写作与排版流程，提升 40% 输出效率。</div>
+              </div>
+              <div class="timeline-item">
+                <div class="bullet" aria-hidden="true"></div>
+                <div class="time">2023 · 品牌运营</div>
+                <div class="title">增长实验</div>
+                <div class="desc">搭建 A/B 测试框架，完善数据指标，月度增长稳定提升。</div>
+              </div>
+              <div class="timeline-item">
+                <div class="bullet" aria-hidden="true"></div>
+                <div class="time">2022 · 写作</div>
+                <div class="title">长期专栏</div>
+                <div class="desc">围绕科技洞察与用户故事创作，累计 50+ 篇深度内容。</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="bullet" aria-hidden="true"></div>
+                <div class="time">2021 · 社区运营</div>
+                <div class="title">从 0 到 1</div>
+                <div class="desc">搭建社群增长机制与内容日历，活跃度显著提升。</div>
+              </div>
+              <div class="timeline-item">
+                <div class="bullet" aria-hidden="true"></div>
+                <div class="time">2020 · 项目管理</div>
+                <div class="title">跨团队协作</div>
+                <div class="desc">推动产品、设计、内容协作闭环，按期上线关键版本。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container footer-inner">
+        <div class="section-title"><span class="dot"></span>联系方式</div>
+        <p class="text">欢迎交流合作，点击下方按钮直接联系我。</p>
+        <div class="socials" aria-label="社交链接">
+          <a href="mailto:your@email.com" aria-label="邮箱">📧 邮箱</a>
+          <a href="https://github.com/yourname" target="_blank" rel="noopener" aria-label="GitHub">🐙 GitHub</a>
+          <a href="https://twitter.com/yourname" target="_blank" rel="noopener" aria-label="Twitter">🐦 Twitter</a>
+        </div>
+        <div class="text">按 <span class="kbd">G</span> 键快速跳转到“项目经历”。</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('keydown', function(e) {
+      if (e.key.toLowerCase() === 'g') {
+        const el = document.querySelector('#projects');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  </script>
+</body>
+</html>
